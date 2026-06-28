@@ -1,0 +1,47 @@
+apiVersion: qflow/v1
+name: execution
+description: "Реальное исполнение RL-агента: подписывается на ohlcv/{symbol}, торгует по ml/model:prod"
+
+build:
+  containerfile: ./Containerfile
+  context: ../../..
+  args:
+    BASE_IMAGE: docker.io/library/python:3.11-slim
+
+run:
+  command: ["python", "-u", "run.py"]
+  workdir: /app
+  env:
+    PYTHONUNBUFFERED: "1"
+    PYTHONPATH: "/app"
+
+parameters:
+  - name: symbol
+    description: Тикер; топик ohlcv/{symbol} шины (строчные буквы)
+    type: string
+    default: demo
+  - name: model_alias
+    description: Псевдоним ml/model для горячей замены
+    type: string
+    default: prod
+  - name: recheck_every
+    description: Переразрешать псевдоним модели каждые N баров
+    type: int
+    min: 1
+    max: 1000
+    default: 10
+  - name: project
+    description: Проект, из которого скачивается модель
+    type: string
+    default: rl-ats
+  - name: model_artifact
+    description: Имя артефакта-модели для горячей замены
+    type: string
+    default: ml/model
+
+profiles:
+  - name: release
+
+window:
+  url: /project/rl-ats/artifact/task_windows/execution_window/latest/files/index.js
+  element: rf-execution-window

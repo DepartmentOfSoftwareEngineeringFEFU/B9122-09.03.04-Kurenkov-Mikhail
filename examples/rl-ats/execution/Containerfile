@@ -1,0 +1,11 @@
+ARG BASE_IMAGE=docker.io/library/python:3.11-slim
+FROM ${BASE_IMAGE}
+WORKDIR /app
+COPY examples/rl-ats/execution/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY sdk/python/qflow ./qflow
+COPY examples/rl-ats/agent ./agent
+COPY examples/rl-ats/execution/run.py ./
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+ENTRYPOINT ["python", "-u", "run.py"]

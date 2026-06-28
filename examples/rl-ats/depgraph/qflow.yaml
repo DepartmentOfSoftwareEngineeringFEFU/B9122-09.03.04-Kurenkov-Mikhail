@@ -1,0 +1,31 @@
+name: tools/depgraph
+description: Строит граф зависимостей запусков и версий артефактов проекта
+
+build:
+  containerfile: ./Containerfile
+  context: ../../..
+  args:
+    BASE_IMAGE: docker.io/library/python:3.11-slim
+
+run:
+  command: ["python", "-u", "run.py"]
+  workdir: /app
+  env:
+    PYTHONUNBUFFERED: "1"
+
+parameters:
+  - name: focus
+    description: Префикс артефакта в фокусе (например ml/model) — подсветить производящий путь; пусто = весь граф
+    type: string
+    default: ""
+  - name: depgraph_artifact
+    description: Имя артефакта-графа зависимостей для публикации (выход)
+    type: string
+    default: ml/depgraph
+
+profiles:
+  - name: release
+
+window:
+  url: /project/rl-ats/artifact/task_windows/depgraph_window/latest/files/index.js
+  element: rf-depgraph-window

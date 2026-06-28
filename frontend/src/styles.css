@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Палитра задаётся CSS-переменными: `:root` — тёмная тема (по умолчанию),
+     `:root.light` — светлая. tailwind.config.js ссылается на эти переменные,
+     поэтому переключение класса `light` на <html> перекрашивает весь UI. */
+  :root {
+    color-scheme: dark;
+    --radius: 0.5rem;
+
+    /* Сплошные цвета — RGB-каналы (через пробел), чтобы Tailwind мог применять
+       модификаторы прозрачности: `rgb(var(--x) / <alpha-value>)`. */
+    --bg: 14 13 11; /* #0e0d0b */
+    --bg-raised: 23 21 15; /* #17150f */
+    --bg-inset: 16 15 12; /* #100f0c */
+    --bg-hover: 31 28 20; /* #1f1c14 */
+
+    --ink: 236 231 220; /* #ece7dc */
+    --ink-dim: 156 149 138; /* #9c958a */
+    --ink-faint: 107 101 92; /* #6b655c */
+    --muted: 107 101 92; /* #6b655c */
+
+    --signal: 245 166 35; /* #f5a623 */
+    --signal-dim: 185 128 31; /* #b9801f */
+
+    /* Цвета с собственной прозрачностью и декоративные токены — целиком. */
+    --line: rgba(236, 231, 220, 0.08);
+    --line-strong: rgba(236, 231, 220, 0.16);
+    --signal-glow: rgba(245, 166, 35, 0.14);
+    --grid-line: rgba(236, 231, 220, 0.022);
+    --glow: rgba(245, 166, 35, 0.05);
+    --selection-bg: rgba(245, 166, 35, 0.28);
+    --selection-ink: #fff;
+    --scrollbar-thumb: rgba(236, 231, 220, 0.18);
+  }
+
+  :root.light {
+    color-scheme: light;
+
+    --bg: 245 241 232; /* #f5f1e8 */
+    --bg-raised: 255 253 248; /* #fffdf8 */
+    --bg-inset: 236 231 218; /* #ece7da */
+    --bg-hover: 231 224 208; /* #e7e0d0 */
+
+    --ink: 35 32 25; /* #232019 */
+    --ink-dim: 92 86 76; /* #5c564c */
+    --ink-faint: 138 131 121; /* #8a8379 */
+    --muted: 138 131 121; /* #8a8379 */
+
+    --signal: 176 109 16; /* #b06d10 */
+    --signal-dim: 138 86 12; /* #8a560c */
+
+    --line: rgba(35, 32, 25, 0.1);
+    --line-strong: rgba(35, 32, 25, 0.18);
+    --signal-glow: rgba(176, 109, 16, 0.12);
+    --grid-line: rgba(35, 32, 25, 0.03);
+    --glow: rgba(176, 109, 16, 0.05);
+    --selection-bg: rgba(176, 109, 16, 0.22);
+    --selection-ink: #232019;
+    --scrollbar-thumb: rgba(35, 32, 25, 0.22);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: rgb(var(--bg));
+    /* Текстура диспетчерской: едва заметная сетка поверх фона темы. */
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      radial-gradient(120% 90% at 100% 0%, var(--glow), transparent 60%);
+    background-size: 44px 44px, 44px 44px, 100% 100%;
+    color: rgb(var(--ink));
+    font-family: "Hanken Grotesk Variable", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Машинные данные — моноширинный набор с подчёркнуто плотным трекингом. */
+  .mono,
+  code,
+  kbd,
+  samp {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-feature-settings: "ss02" 1, "zero" 1;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-ink);
+  }
+
+  /* Тонкий скроллбар под текущую тему. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+@layer components {
+  /* Прямоугольная «терминальная» кнопка. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-line-strong
+      bg-bg-raised px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-ink
+      transition-colors duration-150 hover:bg-bg-hover hover:border-signal-dim
+      disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-signal {
+    @apply border-signal bg-signal/10 text-signal hover:bg-signal/20;
+  }
+  .btn-danger {
+    @apply hover:border-state-failed hover:text-state-failed;
+  }
+
+  .field {
+    @apply w-full rounded border border-line-strong bg-bg-inset px-3 py-1.5
+      font-mono text-sm text-ink outline-none transition-colors
+      placeholder:text-ink-faint focus:border-signal-dim;
+  }
+  .label {
+    @apply mb-1 block font-mono text-[11px] uppercase tracking-wider text-ink-dim;
+  }
+
+  .panel {
+    @apply rounded border border-line bg-bg-raised/60;
+  }
+
+  .hairline {
+    @apply border-line;
+  }
+}

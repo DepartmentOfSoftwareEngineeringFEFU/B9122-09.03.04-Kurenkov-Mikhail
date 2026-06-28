@@ -1,0 +1,22 @@
+[package]
+name = "ohlcv-generator"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Самостоятельный workspace: это пример задачи, собираемый в контейнере отдельно
+# от основного workspace платформы (контекст сборки — только этот каталог).
+[workspace]
+
+[[bin]]
+name = "ohlcv-gen"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# SDK задачи (Rust): см. scripts/vendor-sdk.sh — копия crates/qflow-client
+# + crates/qflow-api-types для изолированного контекста сборки контейнера.
+qflow-client = { path = "vendor/qflow-client" }
+qflow-api-types = { path = "vendor/qflow-api-types" }

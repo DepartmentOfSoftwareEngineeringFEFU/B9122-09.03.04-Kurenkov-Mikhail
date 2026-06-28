@@ -1,0 +1,17 @@
+{
+  "name": "@qflow/sdk",
+  "version": "0.1.0",
+  "description": "Reference SDK окон и задач qflow: контекст запуска, межзадачная шина, управление запусками.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}

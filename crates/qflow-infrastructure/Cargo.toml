@@ -1,0 +1,38 @@
+[package]
+name = "qflow-infrastructure"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Адаптеры портов: SQLite, ФС-CAS, Podman, OCI-реестр, JWT, хеши, часы."
+
+[dependencies]
+qflow-domain = { path = "../qflow-domain" }
+qflow-application = { path = "../qflow-application" }
+# M3 — контракт WS-сессии репозитория (logic-free DTO; не нарушает слои).
+qflow-api-types = { path = "../qflow-api-types" }
+
+# M1 — аутентификация:
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "migrate"] }
+argon2 = { version = "0.5", features = ["std"] }
+jsonwebtoken = "9"
+async-trait = "0.1"
+uuid = { version = "1", features = ["v4"] }
+serde = { version = "1", features = ["derive"] }
+# M4 — сериализация map/list-полей конфигурации задачи в JSON-столбцы.
+serde_json = "1"
+# M3 — реестр сессий: каналы/таймауты. M5 — FsBlobStore: ФС-операции.
+# M6 — PodmanRuntime/OciRegistry: shell-out к podman (process).
+tokio = { version = "1", features = ["sync", "time", "rt", "fs", "io-util", "process"] }
+# M5 — контентно-адресуемое хранилище: sha256 + hex-представление хеша.
+sha2 = "0.10"
+hex = "0.4"
+# M6 — сборочный контекст во временной директории для podman build.
+tempfile = "3"
+
+[features]
+# Интеграционные тесты против реального Podman (медленные, требуют установленный
+# podman). Запуск: `cargo test --workspace --features podman-tests`.
+podman-tests = []
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread"] }

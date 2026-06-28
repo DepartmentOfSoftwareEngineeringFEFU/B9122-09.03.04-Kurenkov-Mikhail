@@ -1,0 +1,10 @@
+[package]
+name = "qflow-api-types"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Общий serde-контракт HTTP API между qflow-server и qflow-client. Без логики."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

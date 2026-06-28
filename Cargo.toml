@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/qflow-domain",
+    "crates/qflow-application",
+    "crates/qflow-api-types",
+    "crates/qflow-infrastructure",
+    "crates/qflow-server",
+    "crates/qflow-node",
+    "crates/qflow-client",
+    "crates/qflow-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# По мере роста общие версии зависимостей выносятся сюда в [workspace.dependencies]
+# и подключаются в crate'ах как `dep.workspace = true`.

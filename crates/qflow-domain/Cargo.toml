@@ -1,0 +1,12 @@
+[package]
+name = "qflow-domain"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Доменный слой: сущности, value-объекты, чистая бизнес-логика. Без IO и async."
+
+[dependencies]
+thiserror = "2"
+
+# ВНИМАНИЕ (правило зависимостей): сюда НЕЛЬЗЯ добавлять tokio, sqlx, reqwest,
+# axum, serde_json/serde_yml и прочий IO/фреймворк. Только std + thiserror.

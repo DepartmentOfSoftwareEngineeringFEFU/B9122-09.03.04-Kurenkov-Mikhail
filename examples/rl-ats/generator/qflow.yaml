@@ -1,0 +1,47 @@
+apiVersion: qflow/v1
+name: tools/generator
+description: Генератор синтетических свечей OHLCV в межзадачную шину (топик ohlcv/{symbol})
+
+build:
+  containerfile: ./Containerfile
+  context: .
+  args:
+    BASE_IMAGE: docker.io/library/rust:1-slim
+
+run:
+  command: ["/usr/local/bin/ohlcv-gen"]
+
+parameters:
+  - name: symbol
+    description: Тикер; задаёт топик шины ohlcv/{symbol} (строчные буквы)
+    type: string
+    default: demo
+  - name: interval_ms
+    description: Интервал между свечами, мс
+    type: int
+    min: 50
+    max: 60000
+    default: 1000
+  - name: count
+    description: Сколько свечей сгенерировать (0 — без остановки)
+    type: int
+    min: 0
+    max: 100000
+    default: 300
+  - name: seed
+    description: Сид генератора (детерминизм)
+    type: int
+    default: 42
+  - name: volatility
+    description: Волатильность шага цены (доля)
+    type: float
+    min: 0.0
+    max: 1.0
+    default: 0.02
+
+profiles:
+  - name: release
+
+window:
+  url: /project/rl-ats/artifact/task_windows/generator_window/latest/files/index.js
+  element: rf-generator-window

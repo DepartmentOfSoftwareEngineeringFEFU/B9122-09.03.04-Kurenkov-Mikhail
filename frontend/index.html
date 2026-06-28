@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>qflow · control plane</title>
+
+    <!--
+      Import map: host публикует общие зависимости для пользовательских окон
+      задач (Web Components), которые грузятся через динамический import().
+      Бандлы окон импортируют bare-спецификатор `@qflow/sdk` и получают
+      уже загруженный хостом модуль, без повторной упаковки (см. M9, раздел 8.3).
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@qflow/sdk": "/src/sdk/index.ts"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

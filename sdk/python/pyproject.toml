@@ -1,0 +1,13 @@
+[project]
+name = "qflow-sdk"
+version = "0.1.0"
+description = "Reference SDK код задач qflow (Python): контекст запуска, параметры, каталог вывода, межзадачная шина."
+requires-python = ">=3.9"
+dependencies = ["websocket-client>=1.8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

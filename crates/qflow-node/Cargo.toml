@@ -1,0 +1,23 @@
+[package]
+name = "qflow-node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Слой исполнения (data plane): агент узла — опрос заданий, сборка, исполнение, журналы."
+
+[dependencies]
+qflow-domain = { path = "../qflow-domain" }
+qflow-application = { path = "../qflow-application" }
+qflow-infrastructure = { path = "../qflow-infrastructure" }
+qflow-client = { path = "../qflow-client" }
+qflow-api-types = { path = "../qflow-api-types" }
+async-trait = "0.1"
+anyhow = "1"
+# M6 — цикл опроса и сборка через ContainerRuntime.
+tokio = { version = "1", features = ["rt", "time", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+qflow-server = { path = "../qflow-server" }
+axum = "0.7"
+tempfile = "3"

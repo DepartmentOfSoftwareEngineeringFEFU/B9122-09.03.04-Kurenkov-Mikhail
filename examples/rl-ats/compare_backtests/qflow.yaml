@@ -1,0 +1,42 @@
+apiVersion: qflow/v1
+name: tools/compare_backtests
+description: Сравнивает несколько backtest-отчётов по run_ids
+
+build:
+  containerfile: ./Containerfile
+  context: ../../..
+  args:
+    BASE_IMAGE: docker.io/library/python:3.11-slim
+
+run:
+  command: ["python", "-u", "run.py"]
+  workdir: /app
+  env:
+    PYTHONUNBUFFERED: "1"
+
+parameters:
+  - name: run_ids
+    description: Через запятую run_id бэктестов для сравнения
+    type: string
+    default: ""
+  - name: project
+    description: Проект, из которого скачиваются отчёты бэктестов
+    type: string
+    default: rl-ats
+  - name: report_artifact
+    description: Имя артефакта-отчёта бэктеста (вход)
+    type: string
+    default: ml/backtest_report
+  - name: comparison_artifact
+    description: Имя артефакта-сравнения для публикации (выход)
+    type: string
+    default: ml/backtest_comparison
+
+# Анализ/оркестрация: один скрипт + SDK уже в образе; локальное монтирование
+# исходников не нужно (и затирало бы /app), поэтому только воспроизводимый release.
+profiles:
+  - name: release
+
+window:
+  url: /project/rl-ats/artifact/task_windows/compare_window/latest/files/index.js
+  element: rf-compare-window

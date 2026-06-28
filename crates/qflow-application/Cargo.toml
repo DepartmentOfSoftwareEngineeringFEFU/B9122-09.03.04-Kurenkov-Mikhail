@@ -1,0 +1,21 @@
+[package]
+name = "qflow-application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Прикладной слой: use-case'ы и порты (трейты). Зависит ТОЛЬКО от qflow-domain."
+
+[dependencies]
+qflow-domain = { path = "../qflow-domain" }
+thiserror = "2"
+async-trait = "0.1"
+# M4 — парсинг qflow.yaml. serde_yaml не поддерживается → берём форк serde_norway.
+# Внешние утилитные крейты не нарушают правило зависимостей (среди ПРОЕКТНЫХ
+# крейтов application по-прежнему зависит только от qflow-domain).
+serde = { version = "1", features = ["derive"] }
+serde_norway = "0.9"
+
+[dev-dependencies]
+# Лёгкий runtime-агностичный block_on для тестов async use-case'ов
+# (намеренно НЕ tokio: прикладной слой не привязан к среде выполнения).
+pollster = "0.3"

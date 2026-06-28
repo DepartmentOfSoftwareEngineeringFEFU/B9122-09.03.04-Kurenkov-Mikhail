@@ -1,0 +1,48 @@
+name: backtest
+description: Бэктест RL-агента — прогон по историческому датасету OHLCV без обновления весов
+
+build:
+  containerfile: ./Containerfile
+  context: ../../..
+  args:
+    BASE_IMAGE: docker.io/library/python:3.11-slim
+
+run:
+  command: ["python", "-u", "run.py"]
+  workdir: /app
+  env:
+    PYTHONUNBUFFERED: "1"
+    PYTHONPATH: "/app"
+
+parameters:
+  - name: dataset_version
+    description: Версия или псевдоним датасета datasets/test_dataset
+    type: string
+    default: prod
+  - name: model_version
+    description: Версия или псевдоним модели ml/model
+    type: string
+    default: prod
+  - name: project
+    description: Проект, из которого скачиваются датасет и модель
+    type: string
+    default: rl-ats
+  - name: dataset_artifact
+    description: Имя артефакта-датасета (вход)
+    type: string
+    default: datasets/test_dataset
+  - name: model_artifact
+    description: Имя артефакта-модели (вход)
+    type: string
+    default: ml/model
+  - name: report_artifact
+    description: Имя артефакта-отчёта бэктеста для публикации (выход)
+    type: string
+    default: ml/backtest_report
+
+profiles:
+  - name: release
+
+window:
+  url: /project/rl-ats/artifact/task_windows/backtest_window/latest/files/index.js
+  element: rf-backtest-window
